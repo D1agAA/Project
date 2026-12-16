@@ -7,33 +7,35 @@
 
 <h1>Агрегатор новостей</h1>
 
-<div class="row mb-4">
-    <div class="col-md-3">
-        <label class="form-label">Категория</label>
-        <select class="form-select" @onchange="OnCategoryChanged">
-            <option value="">Все категории</option>
-            @foreach (var category in categories)
-            {
-                <option value="@category.Id">@category.Name</option>
-            }
-        </select>
-    </div>
-    <div class="col-md-3">
-        <label class="form-label">Источник</label>
-        <select class="form-select" @onchange="OnSourceChanged">
-            <option value="">Все источники</option>
-            @foreach (var source in sources)
-            {
-                <option value="@source.Id">@source.Name</option>
-            }
-        </select>
-    </div>
-    <div class="col-md-4">
-        <label class="form-label">Поиск</label>
-        <input type="text" class="form-control" @bind="searchText" @bind:event="oninput" />
-    </div>
-    <div class="col-md-2 d-flex align-items-end">
-        <a href="/settings" class="btn btn-secondary w-100">Настройки</a>
+<div class="card mb-4">
+    <div class="card-body row g-3">
+        <div class="col-md-3">
+            <label class="form-label">Категория</label>
+            <select class="form-select" @bind="selectedCategoryId" @bind:after="LoadData">
+                <option value="">Все категории</option>
+                @foreach (var c in categories)
+                {
+                    <option value="@c.Id">@c.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Источник</label>
+            <select class="form-select" @bind="selectedSourceId" @bind:after="LoadData">
+                <option value="">Все источники</option>
+                @foreach (var s in sources)
+                {
+                    <option value="@s.Id">@s.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Поиск</label>
+            <input type="text" class="form-control" @bind="searchText" @bind:event="oninput" @bind:after="LoadData" />
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <a href="settings" class="btn btn-outline-secondary w-100">Настройки</a>
+        </div>
     </div>
 </div>
 
@@ -41,50 +43,41 @@
     @foreach (var article in articles)
     {
         <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <div class="card-header">
-                    <h5>@article.Title</h5>
-                </div>
-                <div class="card-body">
-                    <p>@article.Content</p>
-                    <p class="text-muted">
-                        <small>@article.Source?.Name | @article.Category?.Name | @article.PublishedAt.ToString("dd.MM.yyyy HH:mm")</small>
-                    </p>
+            <div class="card h-100 shadow-sm">
+                <div class="card-header"><h5 class="mb-0">@article.Title</h5></div>
+                <div class="card-body"><p>@article.Content</p></div>
+                <div class="card-footer text-muted">
+                    <small>@article.Source?.Name | @article.Category?.Name | @article.PublishedAt.ToString("dd.MM.yyyy HH:mm")</small>
                 </div>
             </div>
         </div>
     }
 </div>
 
+@if (!articles.Any())
+{
+    <div class="alert alert-info">Ничего не найдено по заданным фильтрам.</div>
+}
+
 @code {
     private IEnumerable<Article> articles = new List<Article>();
     private IEnumerable<Category> categories = new List<Category>();
     private IEnumerable<Source> sources = new List<Source>();
-    private int? selectedCategoryId;
-    private int? selectedSourceId;
+    private string? selectedCategoryId;
+    private string? selectedSourceId;
     private string searchText = string.Empty;
 
     protected override async Task OnInitializedAsync()
     {
+        categories = await NewsService.GetCategoriesAsync();
+        sources = await NewsService.GetSourcesAsync();
         await LoadData();
     }
 
     private async Task LoadData()
     {
-        articles = await NewsService.GetArticlesAsync(selectedCategoryId, selectedSourceId, searchText);
-        categories = await NewsService.GetCategoriesAsync();
-        sources = await NewsService.GetSourcesAsync();
-    }
-
-    private async Task OnCategoryChanged(ChangeEventArgs e)
-    {
-        selectedCategoryId = int.TryParse(e.Value?.ToString(), out var id) ? id : null;
-        await LoadData();
-    }
-
-    private async Task OnSourceChanged(ChangeEventArgs e)
-    {
-        selectedSourceId = int.TryParse(e.Value?.ToString(), out var id) ? id : null;
-        await LoadData();
+        int? cat = int.TryParse(selectedCategoryId, out var c) ? c : null;
+        int? src = int.TryParse(selectedSourceId, out var s) ? s : null;
+        articles = await NewsService.GetArticlesAsync(cat, src, searchText);
     }
 }

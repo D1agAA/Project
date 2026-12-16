@@ -1,0 +1,58 @@
+@page "/confirm-email"
+@rendermode InteractiveServer
+@inject UserManager<ApplicationUser> UserManager
+@inject NavigationManager NavigationManager
+
+<PageTitle>Подтверждение email</PageTitle>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white"><h4 class="mb-0">Подтверждение email</h4></div>
+            <div class="card-body">
+                @if (isConfirmed)
+                {
+                    <div class="alert alert-success">
+                        <h5>Email подтверждён!</h5>
+                        <p>Теперь можно войти в систему.</p>
+                        <a href="login" class="btn btn-primary">Войти</a>
+                    </div>
+                }
+                else if (!string.IsNullOrEmpty(error))
+                {
+                    <div class="alert alert-danger">@error</div>
+                }
+                else
+                {
+                    <p>Подтверждение...</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool isConfirmed = false;
+    private string? error;
+
+    [SupplyParameterFromQuery] public string? UserId { get; set; }
+    [SupplyParameterFromQuery] public string? Code { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (string.IsNullOrEmpty(UserId) || string.IsNullOrEmpty(Code))
+        {
+            error = "Неверная ссылка подтверждения.";
+            return;
+        }
+        var user = await UserManager.FindByIdAsync(UserId);
+        if (user == null)
+        {
+            error = "Пользователь не найден.";
+            return;
+        }
+        var result = await UserManager.ConfirmEmailAsync(user, Code);
+        if (result.Succeeded) isConfirmed = true;
+        else error = "Ошибка подтверждения email.";
+    }
+}

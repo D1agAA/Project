@@ -1,0 +1,67 @@
+@page "/settings"
+@rendermode InteractiveServer
+@inject INewsService NewsService
+@attribute [Authorize]
+
+<PageTitle>Настройки категорий</PageTitle>
+
+<h1>Управление категориями</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Добавить категорию</div>
+            <div class="card-body">
+                <EditForm Model="newCategory" OnValidSubmit="AddCategory">
+                    <DataAnnotationsValidator />
+                    <div class="mb-3">
+                        <label class="form-label">Название</label>
+                        <InputText @bind-Value="newCategory.Name" class="form-control" />
+                        <ValidationMessage For="@(() => newCategory.Name)" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Добавить</button>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mt-4">Существующие категории</h3>
+<table class="table">
+    <thead><tr><th>ID</th><th>Название</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var category in categories)
+        {
+            <tr>
+                <td>@category.Id</td>
+                <td>@category.Name</td>
+                <td><button class="btn btn-danger btn-sm" @onclick="() => DeleteCategory(category.Id)">Удалить</button></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary">Назад к новостям</a>
+
+@code {
+    private IEnumerable<Category> categories = new List<Category>();
+    private Category newCategory = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        categories = await NewsService.GetCategoriesAsync();
+    }
+
+    private async Task AddCategory()
+    {
+        await NewsService.AddCategoryAsync(newCategory);
+        newCategory = new Category();
+        categories = await NewsService.GetCategoriesAsync();
+    }
+
+    private async Task DeleteCategory(int id)
+    {
+        await NewsService.DeleteCategoryAsync(id);
+        categories = await NewsService.GetCategoriesAsync();
+    }
+}
