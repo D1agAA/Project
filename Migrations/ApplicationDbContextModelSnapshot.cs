@@ -74,71 +74,6 @@ namespace NewsAggregator.Migrations
                     b.ToTable("AspNetRoleClaims", (string)null);
                 });
 
-            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("AccessFailedCount")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<bool>("EmailConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("LockoutEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTimeOffset?>("LockoutEnd")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("NormalizedEmail")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("NormalizedUserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.Property<string>("PasswordHash")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("PhoneNumberConfirmed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("SecurityStamp")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("TwoFactorEnabled")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("UserName")
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedEmail")
-                        .HasDatabaseName("EmailIndex");
-
-                    b.HasIndex("NormalizedUserName")
-                        .IsUnique()
-                        .HasDatabaseName("UserNameIndex")
-                        .HasFilter("[NormalizedUserName] IS NOT NULL");
-
-                    b.ToTable("AspNetUsers", (string)null);
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
                     b.Property<int>("Id")
@@ -220,6 +155,71 @@ namespace NewsAggregator.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("NewsAggregator.Data.ApplicationUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
             modelBuilder.Entity("NewsAggregator.Data.Models.Article", b =>
                 {
                     b.Property<int>("Id")
@@ -259,8 +259,8 @@ namespace NewsAggregator.Migrations
                         {
                             Id = 1,
                             CategoryId = 1,
-                            Content = "Intel представила новый процессор с революционной архитектурой...",
-                            PublishedAt = new DateTime(2026, 12, 15, 23, 42, 51, 880, DateTimeKind.Local).AddTicks(2718),
+                            Content = "Intel представила новый процессор с революционной архитектурой, обещая двукратный прирост производительности.",
+                            PublishedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             SourceId = 1,
                             Title = "Новый процессор от Intel"
                         },
@@ -268,8 +268,8 @@ namespace NewsAggregator.Migrations
                         {
                             Id = 2,
                             CategoryId = 2,
-                            Content = "Ученые обнаружили следы воды на поверхности Марса...",
-                            PublishedAt = new DateTime(2026, 12, 14, 23, 42, 51, 880, DateTimeKind.Local).AddTicks(2725),
+                            Content = "Учёные обнаружили следы воды на поверхности Марса в кратере Езеро.",
+                            PublishedAt = new DateTime(2026, 12, 14, 12, 30, 0, 0, DateTimeKind.Unspecified),
                             SourceId = 2,
                             Title = "Открытие на Марсе"
                         },
@@ -277,8 +277,8 @@ namespace NewsAggregator.Migrations
                         {
                             Id = 3,
                             CategoryId = 3,
-                            Content = "Сборная России вышла в финал чемпионата мира...",
-                            PublishedAt = new DateTime(2026, 12, 13, 23, 42, 51, 880, DateTimeKind.Local).AddTicks(2727),
+                            Content = "Сборная вышла в финал чемпионата мира впервые за десятилетие.",
+                            PublishedAt = new DateTime(2026, 12, 13, 18, 0, 0, 0, DateTimeKind.Unspecified),
                             SourceId = 3,
                             Title = "Чемпионат мира по футболу"
                         },
@@ -286,8 +286,8 @@ namespace NewsAggregator.Migrations
                         {
                             Id = 4,
                             CategoryId = 4,
-                            Content = "Президентские выборы в США пройдут в ноябре...",
-                            PublishedAt = new DateTime(2026, 12, 12, 23, 42, 51, 880, DateTimeKind.Local).AddTicks(2728),
+                            Content = "Президентские выборы в США пройдут в ноябре, обе партии наращивают кампании.",
+                            PublishedAt = new DateTime(2026, 12, 12, 9, 15, 0, 0, DateTimeKind.Unspecified),
                             SourceId = 4,
                             Title = "Выборы в США"
                         },
@@ -295,10 +295,190 @@ namespace NewsAggregator.Migrations
                         {
                             Id = 5,
                             CategoryId = 2,
-                            Content = "Искусственный интеллект помогает диагностировать рак на ранних стадиях...",
-                            PublishedAt = new DateTime(2026, 12, 11, 23, 42, 51, 880, DateTimeKind.Local).AddTicks(2730),
+                            Content = "Искусственный интеллект помогает диагностировать рак на ранних стадиях с точностью 94%.",
+                            PublishedAt = new DateTime(2026, 12, 11, 14, 45, 0, 0, DateTimeKind.Unspecified),
                             SourceId = 1,
                             Title = "AI в медицине"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CategoryId = 1,
+                            Content = "Команда исследователей объявила о создании квантового процессора со 1000 кубитами.",
+                            PublishedAt = new DateTime(2026, 12, 15, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 1,
+                            Title = "Квантовый компьютер достиг нового рекорда"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CategoryId = 1,
+                            Content = "Впервые за историю продажи электромобилей превысили продажи авто с ДВС в Европе.",
+                            PublishedAt = new DateTime(2026, 12, 14, 16, 20, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 1,
+                            Title = "Электромобили обгоняют бензиновые"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CategoryId = 2,
+                            Content = "Палеонтологи описали травоядного гиганта возрастом 90 миллионов лет.",
+                            PublishedAt = new DateTime(2026, 12, 13, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 2,
+                            Title = "Новый вид динозавра найден в Аргентине"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CategoryId = 2,
+                            Content = "Генная терапия CAR-T показала 80% эффективность в борьбе с лейкемией.",
+                            PublishedAt = new DateTime(2026, 12, 12, 13, 40, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 2,
+                            Title = "Терапия рака: прорыв года"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CategoryId = 3,
+                            Content = "В программу Игр впервые войдут сквош и брейк-данс в расширенном формате.",
+                            PublishedAt = new DateTime(2026, 12, 11, 10, 10, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 3,
+                            Title = "Олимпиада 2028: новые виды спорта"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CategoryId = 3,
+                            Content = "Кенийский бегун преодолел дистанцию за 1:58:23, обновив мировой рекорд.",
+                            PublishedAt = new DateTime(2026, 12, 10, 17, 30, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 3,
+                            Title = "Рекорд в марафоне"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CategoryId = 4,
+                            Content = "Лидеры стран договорились о новых климатических обязательствах до 2035 года.",
+                            PublishedAt = new DateTime(2026, 12, 9, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 4,
+                            Title = "Саммит G20: итоги"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CategoryId = 4,
+                            Content = "Правительство предложило новый законопроект о пенсионном возрасте.",
+                            PublishedAt = new DateTime(2026, 12, 8, 9, 45, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 4,
+                            Title = "Реформа пенсионной системы"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CategoryId = 5,
+                            Content = "Новый фильм режиссёра собрал рекордные сборы в первый уикенд.",
+                            PublishedAt = new DateTime(2026, 12, 7, 20, 0, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 1,
+                            Title = "Премьера года в кино"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CategoryId = 5,
+                            Content = "В Москве открылась крупнейшая за 10 лет экспозиция абстракционизма.",
+                            PublishedAt = new DateTime(2026, 12, 6, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 2,
+                            Title = "Выставка современного искусства"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CategoryId = 1,
+                            Content = "Российская компания в сфере кибербезопасности закрыла раунд серии B.",
+                            PublishedAt = new DateTime(2026, 12, 5, 14, 20, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 1,
+                            Title = "Стартап привлёк $100 млн"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CategoryId = 2,
+                            Content = "Физики передали квантовое состояние на рекордное расстояние 1200 км.",
+                            PublishedAt = new DateTime(2026, 12, 4, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 2,
+                            Title = "Телепортация частиц удалась"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CategoryId = 3,
+                            Content = "КХЛ открыла новый сезон матчем между двумя топ-клубами.",
+                            PublishedAt = new DateTime(2026, 12, 3, 19, 0, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 3,
+                            Title = "Хоккей: старт сезона"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CategoryId = 4,
+                            Content = "Дипломаты встретились для обсуждения урегулирования конфликта.",
+                            PublishedAt = new DateTime(2026, 12, 2, 11, 15, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 4,
+                            Title = "Международные переговоры"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CategoryId = 5,
+                            Content = "Более 100 тысяч зрителей собрались на крупнейший открытый концерт.",
+                            PublishedAt = new DateTime(2026, 12, 1, 21, 0, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 1,
+                            Title = "Фестиваль музыки"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CategoryId = 1,
+                            Content = "Анонсирован прототип телефона с графеновым аккумулятором.",
+                            PublishedAt = new DateTime(2026, 11, 30, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 1,
+                            Title = "Смартфон с батарейкой на неделю"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CategoryId = 2,
+                            Content = "Подводный аппарат обнаружил три новых вида глубоководных существ.",
+                            PublishedAt = new DateTime(2026, 11, 29, 13, 25, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 2,
+                            Title = "Экспедиция в Марианскую впадину"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CategoryId = 3,
+                            Content = "Первая ракетка мира выиграла пятый подряд титул.",
+                            PublishedAt = new DateTime(2026, 11, 28, 16, 40, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 3,
+                            Title = "Теннис: финал турнира"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CategoryId = 4,
+                            Content = "Минфин объявил о введении прогрессивной шкалы налогообложения.",
+                            PublishedAt = new DateTime(2026, 11, 27, 10, 50, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 4,
+                            Title = "Новый налог для бизнеса"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            CategoryId = 5,
+                            Content = "Завершена реставрация здания XVIII века, открытого для посетителей.",
+                            PublishedAt = new DateTime(2026, 11, 26, 15, 10, 0, 0, DateTimeKind.Unspecified),
+                            SourceId = 2,
+                            Title = "Реставрация исторического центра"
                         });
                 });
 
@@ -406,7 +586,7 @@ namespace NewsAggregator.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("NewsAggregator.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -415,7 +595,7 @@ namespace NewsAggregator.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("NewsAggregator.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -430,7 +610,7 @@ namespace NewsAggregator.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("NewsAggregator.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -439,7 +619,7 @@ namespace NewsAggregator.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
+                    b.HasOne("NewsAggregator.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)

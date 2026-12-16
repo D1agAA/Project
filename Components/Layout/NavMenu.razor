@@ -21,9 +21,11 @@
                     </NavLink>
                 </div>
                 <div class="nav-item px-3">
-                    <button type="button" class="nav-link" @onclick="LogoutAsync">
-                        <span aria-hidden="true">🚪</span> Выйти (@context.User.Identity?.Name)
-                    </button>
+                    <form method="post" action="/Account/Logout" style="display:inline;">
+                        <button type="submit" class="nav-link" style="background:none;border:none;color:white;cursor:pointer;">
+                            <span aria-hidden="true">🚪</span> Выйти (@context.User.Identity?.Name)
+                        </button>
+                    </form>
                 </div>
             </Authorized>
             <NotAuthorized>
@@ -41,14 +43,3 @@
         </AuthorizeView>
     </nav>
 </div>
-
-@code {
-    [Inject] private SignInManager<ApplicationUser> SignInManager { get; set; } = default!;
-    [Inject] private NavigationManager NavigationManager { get; set; } = default!;
-
-    private async Task LogoutAsync()
-    {
-        await SignInManager.SignOutAsync();
-        NavigationManager.NavigateTo("login", forceLoad: true);
-    }
-}

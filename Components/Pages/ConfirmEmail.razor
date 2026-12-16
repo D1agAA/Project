@@ -6,7 +6,7 @@
 <PageTitle>Подтверждение email</PageTitle>
 
 <div class="row justify-content-center mt-5">
-    <div class="col-md-5">
+    <div class="col-md-6">
         <div class="card shadow">
             <div class="card-header bg-primary text-white"><h4 class="mb-0">Подтверждение email</h4></div>
             <div class="card-body">
@@ -35,24 +35,32 @@
     private bool isConfirmed = false;
     private string? error;
 
-    [SupplyParameterFromQuery] public string? UserId { get; set; }
-    [SupplyParameterFromQuery] public string? Code { get; set; }
+    [SupplyParameterFromQuery(Name = "userId")] public string? UserId { get; set; }
+    [SupplyParameterFromQuery(Name = "code")] public string? Code { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         if (string.IsNullOrEmpty(UserId) || string.IsNullOrEmpty(Code))
         {
-            error = "Неверная ссылка подтверждения.";
+            error = $"Параметры не пришли. UserId='{UserId}', Code='{Code}'";
             return;
         }
+
         var user = await UserManager.FindByIdAsync(UserId);
         if (user == null)
         {
-            error = "Пользователь не найден.";
+            error = $"Пользователь с ID '{UserId}' не найден.";
             return;
         }
+
         var result = await UserManager.ConfirmEmailAsync(user, Code);
-        if (result.Succeeded) isConfirmed = true;
-        else error = "Ошибка подтверждения email.";
+        if (result.Succeeded)
+        {
+            isConfirmed = true;
+        }
+        else
+        {
+            error = "Ошибки: " + string.Join(" | ", result.Errors.Select(e => $"{e.Code}: {e.Description}"));
+        }
     }
 }

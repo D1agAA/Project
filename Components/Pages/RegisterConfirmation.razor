@@ -1,0 +1,25 @@
+@page "/register-confirmation"
+@rendermode InteractiveServer
+
+<PageTitle>Проверьте почту</PageTitle>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white"><h4 class="mb-0">Регистрация почти завершена</h4></div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>📧 Мы отправили письмо на ваш email</h5>
+                    <p>Чтобы завершить регистрацию, откройте почту и перейдите по ссылке подтверждения.</p>
+                    <p class="mb-0"><small>В демо-режиме письмо выводится в консоль Visual Studio (вкладка Вывод / терминал). Скопируйте оттуда ссылку и вставьте в адресную строку браузера.</small></p>
+                </div>
+                <a href="login" class="btn btn-primary">Перейти к входу</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    public string? email { get; set; }
+}
