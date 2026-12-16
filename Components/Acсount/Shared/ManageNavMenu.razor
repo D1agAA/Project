@@ -1,37 +1,17 @@
-﻿@using Microsoft.AspNetCore.Identity
-@using TodoServerApp.Data
-
-@inject SignInManager<ApplicationUser> SignInManager
-
-<ul class="nav nav-pills flex-column">
-    <li class="nav-item">
-        <NavLink class="nav-link" href="Account/Manage" Match="NavLinkMatch.All">Profile</NavLink>
-    </li>
-    <li class="nav-item">
-        <NavLink class="nav-link" href="Account/Manage/Email">Email</NavLink>
-    </li>
-    <li class="nav-item">
-        <NavLink class="nav-link" href="Account/Manage/ChangePassword">Password</NavLink>
-    </li>
-    @if (hasExternalLogins)
-    {
-        <li class="nav-item">
-            <NavLink class="nav-link" href="Account/Manage/ExternalLogins">External logins</NavLink>
-        </li>
-    }
-    <li class="nav-item">
-        <NavLink class="nav-link" href="Account/Manage/TwoFactorAuthentication">Two-factor authentication</NavLink>
-    </li>
-    <li class="nav-item">
-        <NavLink class="nav-link" href="Account/Manage/PersonalData">Personal data</NavLink>
-    </li>
-</ul>
-
-@code {
-    private bool hasExternalLogins;
-
-    protected override async Task OnInitializedAsync()
-    {
-        hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
-    }
-}
+﻿<div class="nav flex-column">
+    <NavLink class="nav-link" href="Account/Manage">
+        <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Profile
+    </NavLink>
+    <NavLink class="nav-link" href="Account/Manage/Email">
+        <span class="bi bi-envelope-fill-nav-menu" aria-hidden="true"></span> Email
+    </NavLink>
+    <NavLink class="nav-link" href="Account/Manage/ChangePassword">
+        <span class="bi bi-key-fill-nav-menu" aria-hidden="true"></span> Password
+    </NavLink>
+    <NavLink class="nav-link" href="Account/Manage/TwoFactorAuthentication">
+        <span class="bi bi-shield-lock-fill-nav-menu" aria-hidden="true"></span> Two-factor authentication
+    </NavLink>
+    <NavLink class="nav-link" href="Account/Manage/PersonalData">
+        <span class="bi bi-person-badge-fill-nav-menu" aria-hidden="true"></span> Personal data
+    </NavLink>
+</div>

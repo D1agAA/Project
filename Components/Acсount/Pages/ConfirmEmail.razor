@@ -1,48 +1,38 @@
 ﻿@page "/Account/ConfirmEmail"
-
-@using System.Text
 @using Microsoft.AspNetCore.Identity
-@using Microsoft.AspNetCore.WebUtilities
 @using TodoServerApp.Data
-
 @inject UserManager<ApplicationUser> UserManager
-@inject IdentityRedirectManager RedirectManager
+@inject SignInManager<ApplicationUser> SignInManager
 
 <PageTitle>Confirm email</PageTitle>
 
-<h1>Confirm email</h1>
-<StatusMessage Message="@statusMessage" />
+<h3>Confirm email</h3>
+
+@if (user != null)
+{
+    <p>Thank you for confirming your email.</p>
+    <p>You can now <a href="Account/Login">log in</a>.</p>
+}
+else
+{
+    <p>An error occurred while confirming your email.</p>
+}
 
 @code {
-    private string? statusMessage;
-
-    [CascadingParameter]
-    private HttpContext HttpContext { get; set; } = default!;
-
-    [SupplyParameterFromQuery]
-    private string? UserId { get; set; }
-
-    [SupplyParameterFromQuery]
-    private string? Code { get; set; }
+    private ApplicationUser? user;
 
     protected override async Task OnInitializedAsync()
     {
-        if (UserId is null || Code is null)
-        {
-            RedirectManager.RedirectTo("");
-        }
+        var userId = Request.Query["userId"].ToString();
+        var code = Request.Query["code"].ToString();
 
-        var user = await UserManager.FindByIdAsync(UserId);
-        if (user is null)
+        if (!string.IsNullOrEmpty(userId) && !string.IsNullOrEmpty(code))
         {
-            HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
-            statusMessage = $"Error loading user with ID {UserId}";
-        }
-        else
-        {
-            var code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(Code));
-            var result = await UserManager.ConfirmEmailAsync(user, code);
-            statusMessage = result.Succeeded ? "Thank you for confirming your email." : "Error confirming your email.";
+            user = await UserManager.FindByIdAsync(userId);
+            if (user != null)
+            {
+                await UserManager.ConfirmEmailAsync(user, code);
+            }
         }
     }
 }

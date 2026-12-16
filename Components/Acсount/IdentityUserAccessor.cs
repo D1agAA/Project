@@ -1,7 +1,7 @@
-using Microsoft.AspNetCore.Identity;
 using TodoServerApp.Data;
+using Microsoft.AspNetCore.Identity;
 
-namespace TodoServerApp.Components.Account
+namespace NewsAggregator.Components.Account
 {
     internal sealed class IdentityUserAccessor(UserManager<ApplicationUser> userManager, IdentityRedirectManager redirectManager)
     {
